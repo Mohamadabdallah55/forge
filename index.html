@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7c95c"><title>أبطال السلامة | الروضة الخامسة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--navy:#24365b;--teal:#4aa99a;--yellow:#ffd36e;--pink:#f5a6b8;--cream:#fffaf0}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Arial,sans-serif;background:linear-gradient(135deg,#fff8e9,#eaf8f5);color:var(--navy);min-height:100vh}
+main{max-width:850px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#58716e;font-size:14px}
+.hero,.panel{background:#fff;border:3px solid #fff;border-radius:28px;box-shadow:0 12px 35px #34495e16;padding:clamp(22px,5vw,42px);margin-top:20px}
+.hero{text-align:center;background:radial-gradient(circle at 15% 20%,#ffe6a7 0 7%,transparent 8%),radial-gradient(circle at 85% 22%,#c9eee5 0 8%,transparent 9%),#fff}
+.mascot{font-size:76px;line-height:1.3}.pill{display:inline-block;background:#e6f5f0;color:#26796d;border-radius:50px;padding:7px 16px;font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);margin:12px 0;color:#263d63}h2{font-size:25px;margin:0 0 14px}p{line-height:1.9;font-size:18px}
+button{font:inherit;border:0;border-radius:16px;padding:13px 22px;font-weight:800;cursor:pointer;transition:.15s}button:active{transform:scale(.98)}.primary{background:#f4c85d;color:#263d63;box-shadow:0 5px 0 #dba93e}.secondary{background:#e8f4f1;color:#286e65}.choice{display:block;width:100%;text-align:right;background:#f4f8f7;border:2px solid #e2eeeb;margin:10px 0;padding:15px 18px;color:#263d63}.choice:hover{border-color:#4aa99a;background:#effaf6}.choice:disabled{cursor:default}.feedback{font-weight:800;min-height:32px;margin-top:10px}.progress{height:10px;background:#edf1ef;border-radius:20px;overflow:hidden;margin:18px 0}.bar{height:100%;background:#4aa99a;width:0;transition:.3s}.hidden{display:none!important}input{font:inherit;width:100%;padding:15px;border:2px solid #d9e9e4;border-radius:14px;margin:12px 0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.rule{background:#f5faf8;border-radius:18px;padding:15px;text-align:center;font-weight:700}.rule span{font-size:34px;display:block}
+.certificate{background:#fffdf6;border:9px double #d9ad4b;border-radius:8px;padding:30px 20px;text-align:center;color:#5c4a29}.certificate h2{font-size:34px;color:#a57925}.certname{font-size:32px;font-weight:900;color:#2d5574;border-bottom:2px dashed #d9ad4b;display:inline-block;padding:5px 30px;margin:10px}.sign{margin-top:25px;font-weight:800;line-height:2}.small{font-size:14px;color:#6c7d83}
+footer{text-align:center;margin-top:24px;color:#647b78;font-size:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.top{gap:8px}.hero,.panel{border-radius:22px}}
+@media print{body{background:#fff}.top,footer,.no-print{display:none!important}main{max-width:none;padding:0}.panel{box-shadow:none;border:0;margin:0;padding:0}.certificate{min-height:180mm;display:flex;flex-direction:column;justify-content:center;break-inside:avoid}.certificate h2{font-size:40px}.certname{font-size:38px}}
+</style></head>
+<body><main>
+<div class="top"><span>🌼 الروضة الخامسة</span><span>ركن الأمن والسلامة</span></div>
+<section class="hero" id="welcome">
+<div class="mascot">🦸🏻‍♀️🧴</div><span class="pill">مغامرة تعليمية ممتعة</span>
+<h1>أبطال السلامة</h1><h2>رحلتنا للتعرّف على مخاطر المواد الكيميائية</h2>
+<p>هل أنت مستعد لتصبح بطلًا يحافظ على سلامته؟ تعلّم كيف تتصرف بأمان، ثم أجب عن الأسئلة لتحصل على شهادة بطل السلامة!</p>
+<div style="max-width:430px;margin:22px auto">
+<label for="childName"><b>اكتب اسم البطل أو البطلة:</b></label>
+<input id="childName" maxlength="40" placeholder="اسم الطفل" autocomplete="off">
+<button class="primary" onclick="start()">هيا نبدأ المغامرة ⭐</button>
+</div><p class="small">يُرجى أن يساعد ولي الأمر الطفل في قراءة الأسئلة عند الحاجة.</p>
+</section>
+<section class="panel hidden" id="lesson">
+<h2>🧠 قبل أن نبدأ… تعلّم قواعد الأمان</h2>
+<p>بعض المنظفات والمعقمات والمبيدات قد تكون خطيرة. لذلك نتذكر دائمًا:</p>
+<div class="grid">
+<div class="rule"><span>🙅</span>لا ألمس عبوات المنظفات</div>
+<div class="rule"><span>🚫🥤</span>لا أشرب أي سائل مجهول</div>
+<div class="rule"><span>👃🚫</span>لا أفتح العبوة ولا أشمها</div>
+<div class="rule"><span>🙋</span>أخبر شخصًا بالغًا</div>
+</div>
+<p><b>إذا انسكبت مادة أو لامست جسمي:</b> أبتعد عنها وأخبر المعلمة أو ولي أمري فورًا. لا أحاول تنظيفها أو علاجها بنفسي.</p>
+<button class="primary" onclick="beginQuiz()">أنا مستعد للاختبار! 🎯</button>
+</section>
+<section class="panel hidden" id="quiz">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="pill" id="qCount">السؤال 1 من 8</span><b id="score">⭐ 0</b></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="primary hidden" id="next" onclick="nextQuestion()">السؤال التالي ←</button>
+</section>
+<section class="panel hidden" id="finish">
+<div class="mascot">🏆🌟</div><h2>أحسنت يا بطل السلامة!</h2><p id="resultText"></p>
+<p>أكملت المغامرة وتعرّفت على قواعد مهمة لحماية نفسك ومن حولك.</p>
+<button class="primary" onclick="showCertificate()">استلم شهادتي 🎓</button>
+</section>
+<section class="panel hidden" id="certificatePanel">
+<div class="certificate" id="certificate">
+<div style="font-size:52px">🏅 ⭐ 🛡️ ⭐</div>
+<div class="small">الروضة الخامسة | ركن الأمن والسلامة</div>
+<h2>شهادة بطل السلامة الصغير</h2>
+<p>تُمنح هذه الشهادة بكل فخر إلى</p>
+<div class="certname" id="certName"></div>
+<p>لإتمامه بنجاح نشاط «أبطال السلامة» والتعرّف على مخاطر المواد الكيميائية وطرق الوقاية منها.</p>
+<div style="font-size:42px">🌟 🧤 🧼 🌟</div>
+<div class="sign">منسقة الأمن والسلامة<br><span style="font-size:22px;color:#a57925">خلود المملحي</span><br>مع تحيات إدارة الروضة الخامسة</div>
+</div>
+<div class="no-print" style="text-align:center;margin-top:18px"><button class="primary" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button> <button class="secondary" onclick="location.reload()">إعادة النشاط</button></div>
+<p class="small no-print" style="text-align:center">عند اختيار «حفظ PDF» من نافذة الطباعة، يمكنك الاحتفاظ بالشهادة أو إرسالها.</p>
+</section>
+<footer>إعداد: منسقة الأمن والسلامة خلود المملحي · مع تحيات إدارة الروضة الخامسة</footer>
+</main>
+<script>
+const qs=[
+{q:"وجدت عبوة منظف في المنزل، ماذا أفعل؟",a:["أفتحها لأرى ما بداخلها","أبتعد عنها وأخبر شخصًا بالغًا","ألعب بها"],c:1,why:"صحيح! لا نلمس عبوات المنظفات، ونخبر شخصًا بالغًا."},
+{q:"هل أشرب سائلًا من عبوة لا أعرفها؟",a:["نعم، إذا كان لونه جميلًا","لا، لا أشرب أي سائل مجهول","أتذوق نقطة صغيرة"],c:1,why:"أحسنت! لا نشرب أي سائل مجهول أبدًا."},
+{q:"ماذا أفعل إذا انسكب منظف على الأرض؟",a:["ألمسه وأنظفه","أبتعد وأخبر المعلمة أو ولي أمري","أدعوه أصدقائي ليروه"],c:1,why:"ممتاز! ابتعد وأخبر شخصًا بالغًا، ولا تنظفه بنفسك."},
+{q:"أين يجب أن تُحفظ المنظفات؟",a:["في مكان مغلق وبعيد عن الأطفال","بجانب الألعاب","في زجاجة ماء"],c:0,why:"صحيح! تحفظ المواد الكيميائية في عبواتها الأصلية وبمكان مغلق بعيدًا عن الأطفال."},
+{q:"هل يجوز اللعب بعبوات المعقمات والمنظفات؟",a:["نعم، فهي ألعاب","لا، فهي ليست ألعابًا","نعم، إذا كانت فارغة"],c:1,why:"رائع! عبوات المواد الكيميائية ليست ألعابًا حتى لو بدت فارغة."},
+{q:"إذا لامست مادة كيميائية يدي، ماذا أفعل؟",a:["أخبر شخصًا بالغًا فورًا","أخفي الأمر","ألمس وجهي"],c:0,why:"أحسنت! أخبر شخصًا بالغًا فورًا ليقدم المساعدة المناسبة."},
+{q:"هل أخلط المنظفات مع بعضها؟",a:["نعم، لأصنع منظفًا أقوى","لا، لا أخلطها أبدًا","أجرب كمية صغيرة"],c:1,why:"صحيح! خلط المنظفات قد ينتج عنه خطر، وهذا عمل الكبار المختصين فقط."},
+{q:"ما التصرف الصحيح إذا رأيت مبيد حشرات؟",a:["أرشّه بنفسي","أبتعد عنه وأخبر شخصًا بالغًا","ألمس فوهة العبوة"],c:1,why:"بطل! نبتعد عن المبيدات ولا نستخدمها أبدًا بأنفسنا."}
+];
+let name="",i=0,score=0,locked=false;
+function show(id){["welcome","lesson","quiz","finish","certificatePanel"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));}
+function start(){const v=document.getElementById("childName").value.trim();if(!v){alert("اكتب اسم البطل أولًا ⭐");return;}name=v;show("lesson");}
+function beginQuiz(){i=0;score=0;show("quiz");render();}
+function render(){locked=false;const q=qs[i];document.getElementById("qCount").textContent="السؤال "+(i+1)+" من "+qs.length;document.getElementById("score").textContent="⭐ "+score;document.getElementById("bar").style.width=(i/qs.length*100)+"%";document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("next").classList.add("hidden");const box=document.getElementById("answers");box.innerHTML="";q.a.forEach((a,j)=>{const b=document.createElement("button");b.className="choice";b.textContent=["أ) ","ب) ","ج) "][j]+a;b.onclick=()=>answer(j);box.appendChild(b);});}
+function answer(j){if(locked)return;locked=true;const q=qs[i],buttons=[...document.querySelectorAll(".choice")];buttons.forEach((b,k)=>{b.disabled=true;if(k===q.c)b.style.borderColor="#4aa99a";if(k===j&&j!==q.c)b.style.borderColor="#e69a9a";});if(j===q.c){score++;document.getElementById("feedback").textContent="🌟 إجابة صحيحة! "+q.why;}else{document.getElementById("feedback").textContent="لا بأس، نتعلم معًا. "+q.why;}document.getElementById("score").textContent="⭐ "+score;document.getElementById("next").textContent=i===qs.length-1?"عرض النتيجة 🏆":"السؤال التالي ←";document.getElementById("next").classList.remove("hidden");}
+function nextQuestion(){i++;if(i<qs.length)render();else{show("finish");document.getElementById("resultText").textContent="يا "+name+"، حصلت على "+score+" من "+qs.length+" نجوم!";}}
+function showCertificate(){document.getElementById("certName").textContent=name;show("certificatePanel");}
+</script></body></html>
